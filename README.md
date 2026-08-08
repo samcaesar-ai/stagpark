@@ -40,17 +40,31 @@ and Bing Webmaster Tools.
 
 Search the project for `TODO` to find each spot.
 
-1. **Pitchup booking link** — every "Book Now / Check availability" button currently points to
-   `https://www.pitchup.com/`. Replace with your exact Pitchup listing URL.
-   Find & replace across all `.html` files: `https://www.pitchup.com/` → your listing URL.
-2. **Facebook page URL** — on `contact.html`, replace `https://www.facebook.com/` with your page.
-3. **Photos** — the images in `assets/img/` were extracted from the Canva PDF and are low-resolution
+1. **Facebook page URL** — on `contact.html`, replace `https://www.facebook.com/` with your page.
+2. **Photos** — the images in `assets/img/` were extracted from the Canva PDF and are low-resolution
    placeholders. Drop in hi-res originals using the **same file names** and they'll appear automatically.
    Also replace `og-image.jpg` (1200×630, shown when the site is shared on Facebook/WhatsApp).
-4. **Map coordinates** — the schema uses approximate coordinates (54.6566, −1.7736). If you want them
+3. **Map coordinates** — the schema uses approximate coordinates (54.6566, −1.7736). If you want them
    exact, drop a pin on Google Maps and update `latitude`/`longitude` in the JSON-LD in `index.html`
    and `contact.html`.
-5. **Pricing** — `pitches-and-pricing.html` shows the 2025/26 guide prices. Update when rates change.
+4. **Pricing** — `pitches-and-pricing.html` shows the current guide prices. Update when rates change.
+
+✅ *Pitchup booking link is now wired to the live listing on every page.*
+
+### Recommended Cloudflare settings (free, big wins)
+
+- **Speed → Optimization → Image Resizing / Polish** — turn on **Polish (Lossy)** with **WebP**.
+  Cloudflare then auto-serves modern image formats at the edge, so you keep simple `.jpg`/`.png`
+  filenames but visitors get smaller WebP/AVIF. Best image-performance win with zero markup changes.
+- **Auto Minify** isn't needed (files are already lean), but leave **Brotli** on (default).
+
+### A note on URLs
+
+Internal links and canonicals use **clean, extension-less URLs** (e.g. `/facilities`, not
+`/facilities.html`) because Cloudflare Pages serves and redirects to that form automatically. The
+files on disk keep their `.html` names. If you preview locally with `python3 -m http.server`, the
+clean links will 404 (Python needs the `.html`); that's expected — it works correctly once deployed
+to Pages.
 
 ## What's in here
 

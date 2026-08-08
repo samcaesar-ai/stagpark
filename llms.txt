@@ -23,10 +23,10 @@
 
 ## Pages
 - [Home](https://stagpark.co.uk/): overview, facilities, reviews and gallery
-- [Pitches & Pricing](https://stagpark.co.uk/pitches-and-pricing.html): pitch types and nightly rates
-- [Facilities & Site Info](https://stagpark.co.uk/facilities.html): what's included and house rules
-- [Things to Do](https://stagpark.co.uk/things-to-do.html): local attractions and days out
-- [Hamsterley Forest](https://stagpark.co.uk/hamsterley-forest.html): staying near the forest
-- [Dog-Friendly Camping](https://stagpark.co.uk/dog-friendly.html): dog policy and walks
-- [FAQ](https://stagpark.co.uk/faq.html): common questions answered
-- [Contact & Directions](https://stagpark.co.uk/contact.html): how to reach and book us
+- [Pitches & Pricing](https://stagpark.co.uk/pitches-and-pricing): pitch types and nightly rates
+- [Facilities & Site Info](https://stagpark.co.uk/facilities): what's included and house rules
+- [Things to Do](https://stagpark.co.uk/things-to-do): local attractions and days out
+- [Hamsterley Forest](https://stagpark.co.uk/hamsterley-forest): staying near the forest
+- [Dog-Friendly Camping](https://stagpark.co.uk/dog-friendly): dog policy and walks
+- [FAQ](https://stagpark.co.uk/faq): common questions answered
+- [Contact & Directions](https://stagpark.co.uk/contact): how to reach and book us
