@@ -1,0 +1,12 @@
+{
+  "name": "Stag Park Caravan Site",
+  "short_name": "Stag Park",
+  "description": "Peaceful touring caravan & camping site near Hamsterley Forest, County Durham.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#2f4320",
+  "theme_color": "#2f4320",
+  "icons": [
+    { "src": "/assets/img/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

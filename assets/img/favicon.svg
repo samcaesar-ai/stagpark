@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Stag Park">
+  <rect width="64" height="64" rx="14" fill="#2f4320"/>
+  <g fill="none" stroke="#f5efe1" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- stag head -->
+    <path d="M32 30c-4 0-6 3-6 8 0 6 3 10 6 12 3-2 6-6 6-12 0-5-2-8-6-8z"/>
+    <!-- antlers -->
+    <path d="M28 30c-2-3-3-6-3-10M25 24c-3 0-5-1-6-3M25 28c-3 1-6 1-8-1M28 21c-2-2-3-4-3-7M28 22c-3-1-5-3-6-5"/>
+    <path d="M36 30c2-3 3-6 3-10M39 24c3 0 5-1 6-3M39 28c3 1 6 1 8-1M36 21c2-2 3-4 3-7M36 22c3-1 5-3 6-5"/>
+    <circle cx="29.5" cy="36" r="1" fill="#f5efe1" stroke="none"/>
+    <circle cx="34.5" cy="36" r="1" fill="#f5efe1" stroke="none"/>
+  </g>
+</svg>
