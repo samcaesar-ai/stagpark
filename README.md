@@ -15,13 +15,23 @@ python3 -m http.server 8791
 Then open <http://127.0.0.1:8791/>. (Use a server rather than opening the files directly, so the
 `/assets/...` and page links resolve.)
 
-## Deploy (pick one — all free)
+## Deploy to Cloudflare Pages (from GitHub)
 
-- **Netlify (easiest):** go to app.netlify.com → "Add new site" → "Deploy manually" → drag this
-  whole `stag-park-site` folder onto the page. Then add the custom domain `stagpark.co.uk`.
-- **Cloudflare Pages / Vercel:** create a new project, upload this folder (framework preset: "None"/
-  "Other", no build command, output directory = this folder).
-- Point the `stagpark.co.uk` DNS at the host and enable HTTPS (all three do this automatically).
+This repo (`samcaesar-ai/stagpark`) is ready to connect:
+
+1. Cloudflare dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
+2. Pick the `samcaesar-ai/stagpark` repo, production branch `main`.
+3. Build settings: **Framework preset = None**, **Build command = (blank)**,
+   **Build output directory = `/`**. (It's plain static files — nothing to build.)
+4. Save & Deploy. Every `git push` to `main` then auto-deploys.
+
+### Custom domain
+
+- In the new Pages project → **Custom domains** → add **`stagpark.co.uk`** (and `www.stagpark.co.uk`).
+  Cloudflare handles DNS + HTTPS automatically since the domain is registered with them.
+- **Retire the old domain properly:** point `stagparkhamsterley.com` at the same Pages project (or a
+  bulk redirect) with a **301 redirect to `https://stagpark.co.uk/`** so any existing Google equity
+  and links transfer, rather than being lost.
 
 After going live, submit `https://stagpark.co.uk/sitemap.xml` in Google Search Console
 and Bing Webmaster Tools.
