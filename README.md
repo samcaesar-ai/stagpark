@@ -25,31 +25,42 @@ This repo (`samcaesar-ai/stagpark`) is ready to connect:
    **Build output directory = `/`**. (It's plain static files — nothing to build.)
 4. Save & Deploy. Every `git push` to `main` then auto-deploys.
 
-### Custom domain
+### Outstanding Cloudflare actions (dashboard / DNS — NOT fixable in this repo)
 
-- In the new Pages project → **Custom domains** → add **`stagpark.co.uk`** (and `www.stagpark.co.uk`).
-  Cloudflare handles DNS + HTTPS automatically since the domain is registered with them.
-- **Retire the old domain properly:** point `stagparkhamsterley.com` at the same Pages project (or a
-  bulk redirect) with a **301 redirect to `https://stagpark.co.uk/`** so any existing Google equity
-  and links transfer, rather than being lost.
+These are configuration steps in the Cloudflare dashboard. **Nothing in this repository can change
+them** — no code change here will resolve them. Status verified 9 Aug 2026:
 
-After going live, submit `https://stagpark.co.uk/sitemap.xml` in Google Search Console
+- [x] **`www.stagpark.co.uk`** — ✅ resolved. Now returns `200` and clean routes work
+  (previously `522`). The `www` host has been connected.
+- [ ] **`stagparkhamsterley.com` still serves the old Canva site (`200`), not a redirect.** Add a
+  **path-preserving permanent (301) redirect** from `stagparkhamsterley.com/*` to
+  `https://stagpark.co.uk/$1` (Cloudflare **Redirect Rules** or **Bulk Redirects**, "preserve path and
+  query string" enabled). This transfers existing search equity and inbound links to the new domain.
+- [ ] **Cloudflare is overriding `/robots.txt`.** The live `/robots.txt` currently blocks `GPTBot`,
+  `ClaudeBot` and `Google-Extended`, even though the `robots.txt` in this repo explicitly allows them.
+  This is Cloudflare's **Managed Robots / AI crawler content-signal** feature. Review it under the zone's
+  **Security → Bots / Manage AI crawlers** (and any content-signals setting) and disable the override so
+  the repository's `robots.txt` is served as written. Confirm afterwards that `curl https://stagpark.co.uk/robots.txt`
+  matches the file in this repo.
+
+After the domains are sorted, submit `https://stagpark.co.uk/sitemap.xml` in Google Search Console
 and Bing Webmaster Tools.
 
-## ⚠️ Before you publish — replace these placeholders
+## Content still worth refining
 
-Search the project for `TODO` to find each spot.
-
-1. **Facebook page URL** — on `contact.html`, replace `https://www.facebook.com/` with your page.
-2. **Photos** — the images in `assets/img/` were extracted from the Canva PDF and are low-resolution
+1. **Photos** — the images in `assets/img/` were extracted from the Canva PDF and are low-resolution
    placeholders. Drop in hi-res originals using the **same file names** and they'll appear automatically.
-   Also replace `og-image.jpg` (1200×630, shown when the site is shared on Facebook/WhatsApp).
-3. **Map coordinates** — the schema uses approximate coordinates (54.6566, −1.7736). If you want them
+   Also replace `og-image.jpg` (1200×630, shown when the site is shared on social media/WhatsApp).
+2. **Map coordinates** — the schema uses approximate coordinates (54.6566, −1.7736). If you want them
    exact, drop a pin on Google Maps and update `latitude`/`longitude` in the JSON-LD in `index.html`
    and `contact.html`.
-4. **Pricing** — `pitches-and-pricing.html` shows the current guide prices. Update when rates change.
+3. **Pricing** — `pitches-and-pricing.html` shows the current guide prices. Update when rates change.
 
-✅ *Pitchup booking link is now wired to the live listing on every page.*
+✅ *Pitchup booking link is wired to the live listing on every page.*
+✅ *Review score (9.6/10) matches Pitchup; volatile totals (review count, "% recommend") are kept out
+of the visible copy. The JSON-LD `aggregateRating` review count should be refreshed if it drifts far
+from Pitchup.*
+ℹ️ *There is no Facebook link on the site at present — deliberately omitted until a real page URL is provided.*
 
 ### Recommended Cloudflare settings (free, big wins)
 
@@ -94,7 +105,7 @@ assets/img/                Photos, favicon, OG image
 | H1 No structured data | **Fixed** — Campground/LocalBusiness, FAQPage, Breadcrumb, Review JSON-LD |
 | H2 No phone number / contact on site | **Fixed** — click-to-call `tel:` on every page + contact page |
 | H3 No robots.txt | **Fixed** — `robots.txt` with sitemap reference |
-| H4 Reviews unused | **Fixed** — 9.7/10 rating + guest reviews on-page and in schema |
+| H4 Reviews unused | **Fixed** — 9.6/10 rating + guest reviews on-page and in schema |
 | M1 Generic OG image | **Fixed** — per-page OG/Twitter tags (swap in a branded og-image.jpg) |
 | M2 No canonicals | **Fixed** — self-referencing canonical on every page |
 | M3 Performance / CWV | **Fixed** — lightweight static pages, sized/lazy images, minimal JS |

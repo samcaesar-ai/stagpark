@@ -107,7 +107,7 @@ ul, ol { margin: 0 0 1rem; padding-left: 1.2rem; }
 .brand svg { width: 34px; height: 34px; flex: none; }
 .brand-word { font-family: var(--font-script); font-size: 1.9rem; line-height: .8; color: var(--cream); }
 .brand-sub { display:block; font-family: var(--font-sans); font-size: .58rem; letter-spacing: .22em; text-transform: uppercase; opacity: .8; }
-.nav-links { display: flex; align-items: center; gap: .3rem; list-style: none; margin: 0; padding: 0; }
+.nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; list-style: none; margin: 0; padding: 0; }
 .nav-links a { color: var(--cream); text-decoration: none; padding: .5rem .7rem; border-radius: 8px; font-weight: 600; font-size: .96rem; }
 .nav-links a:hover, .nav-links a[aria-current="page"] { background: rgba(255,255,255,.14); }
 .nav-cta { display: flex; align-items: center; gap: .6rem; }
@@ -115,14 +115,23 @@ ul, ol { margin: 0 0 1rem; padding-left: 1.2rem; }
 .nav-toggle svg { width: 28px; height: 28px; }
 
 @media (max-width: 940px) {
-  .nav-toggle { display: inline-flex; }
-  .nav-links {
-    position: absolute; inset: 100% 0 auto 0; flex-direction: column; align-items: stretch;
+  /* No-JS fallback: the menu is always usable — links wrap onto their own
+     full-width row below the bar, and the (JS-only) toggle button stays hidden. */
+  .nav { flex-wrap: wrap; }
+  .nav > nav { flex: 1 1 100%; order: 3; }
+  .nav-links { width: 100%; justify-content: center; }
+  .nav-links a { padding: .7rem 1rem; }
+
+  /* JS enhancement: collapse into a button-toggled dropdown. */
+  .js .nav > nav { flex: 0 0 auto; order: 0; }
+  .js .nav-toggle { display: inline-flex; }
+  .js .nav-links {
+    position: absolute; inset: 100% 0 auto 0; width: auto;
+    flex-direction: column; align-items: stretch;
     background: var(--forest-deep); padding: .6rem; gap: .2rem;
     box-shadow: var(--shadow); display: none;
   }
-  .nav-links.open { display: flex; }
-  .nav-links a { padding: .8rem 1rem; }
+  .js .nav-links.open { display: flex; }
   .nav .btn--phone-lg { display: none; }
 }
 
@@ -213,6 +222,7 @@ table.price td.num { font-weight: 800; white-space: nowrap; }
 
 /* contact info blocks */
 .info-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: var(--gap); }
+.info-cards--two { grid-template-columns: repeat(2, minmax(0,1fr)); max-width: 760px; margin-inline: auto; }
 @media (max-width: 780px){ .info-cards { grid-template-columns: 1fr; } }
 .info-card { background: var(--white); border-radius: var(--radius); padding: 1.4rem; box-shadow: var(--shadow-sm); }
 .info-card svg { width: 34px; height: 34px; color: var(--sage-dark); margin-bottom:.5rem; }
