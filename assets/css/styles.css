@@ -207,6 +207,9 @@ ul, ol { margin: 0 0 1rem; padding-left: 1.2rem; }
 .price-hero { text-align:center; }
 .price-tag { font-family: var(--font-serif); font-size: clamp(3rem, 9vw, 5rem); font-weight: 700; line-height: 1; color: var(--forest); }
 .section--forest .price-tag { color: var(--cream); }
+/* guide-price qualifier shown above the rates */
+.price-guide { max-width: 46rem; margin: 1.5rem auto 1.25rem; padding: .85rem 1.1rem; background: var(--cream); color: var(--ink); border-left: 5px solid var(--gold); border-radius: 0 10px 10px 0; font-size: 1.02rem; }
+.price-guide strong { color: var(--forest-deep); }
 .table-wrap { overflow-x: auto; border-radius: var(--radius); box-shadow: var(--shadow-sm); }
 /* The table sits on a dark band, so its text colour is set explicitly (ink on white, 14:1). */
 table.price { width: 100%; border-collapse: collapse; background: var(--white); color: var(--ink); }
