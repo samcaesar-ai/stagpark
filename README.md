@@ -57,7 +57,7 @@ and Bing Webmaster Tools.
 3. **Pricing** — `pitches-and-pricing.html` shows the current guide prices. Update when rates change.
 
 ✅ *Pitchup booking link is wired to the live listing on every page.*
-✅ *Review score (9.6/10) matches Pitchup; volatile totals (review count, "% recommend") are kept out
+✅ *Review score (9.7/10) matches Pitchup; volatile totals (review count, "% recommend") are kept out
 of the visible copy. The JSON-LD `aggregateRating` review count should be refreshed if it drifts far
 from Pitchup.*
 ℹ️ *There is no Facebook link on the site at present — deliberately omitted until a real page URL is provided.*
@@ -105,7 +105,7 @@ assets/img/                Photos, favicon, OG image
 | H1 No structured data | **Fixed** — Campground/LocalBusiness, FAQPage, Breadcrumb, Review JSON-LD |
 | H2 No phone number / contact on site | **Fixed** — click-to-call `tel:` on every page + contact page |
 | H3 No robots.txt | **Fixed** — `robots.txt` with sitemap reference |
-| H4 Reviews unused | **Fixed** — 9.6/10 rating + guest reviews on-page and in schema |
+| H4 Reviews unused | **Fixed** — 9.7/10 rating + guest reviews on-page and in schema |
 | M1 Generic OG image | **Fixed** — per-page OG/Twitter tags (swap in a branded og-image.jpg) |
 | M2 No canonicals | **Fixed** — self-referencing canonical on every page |
 | M3 Performance / CWV | **Fixed** — lightweight static pages, sized/lazy images, minimal JS |
